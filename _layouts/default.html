@@ -113,6 +113,8 @@
     document.addEventListener('DOMContentLoaded', function () { kcApplyLang(KC.lang()); });
   </script>
   <script src="{{ '/assets/js/fun.js' | relative_url }}"></script>
+  {% for js in page.extra_js %}<script src="{{ js | relative_url }}"></script>
+  {% endfor %}
   {% if page.playground or page.github_live %}
   <script src="{{ '/assets/js/github.js' | relative_url }}"></script>
   {% endif %}

@@ -35,7 +35,7 @@ After editing any file, click the green **Commit changes** button to save. The w
 | 3 | 🌀 The magic of repeating | for, range(), indentation | Rainbow spiral / kaleidoscope | Gem Robot |
 | 4 | 🎲 Guess the number | if/elif/else, comparisons, random, break, % remainder, nested if; the 4 steps | Guess the number + rocket launch control | Bug Hospital |
 | 5 | 🎰 Random generators | Lists, indexes (incl. negative), append, len, random.choice, in / remove / pop | Story maker / te reo Māori quiz / space mission generator | Copy the Pattern |
-| 6 | 🧠 Thinking machines | while, booleans, and/or/not, flag variables; rules vs learning from data | Animal guesser + Teachable Machine | Mind Reader |
+| 6 | 🧠 Thinking machines | while, booleans, and/or/not, flag variables; rules vs learning from data | Animal guesser + X / O mini AI + Teachable Machine cats vs dogs (80 minutes) | Mind Reader |
 | 7 | 📦 Packing code into functions | def, parameters, return, default values, functions calling functions | Rocket town + launch control | Gem Robot |
 | 8 | ✊ Mini project: Rock Paper Scissors | Putting it all together + string methods; write the tests first | Best-of-N + a computer opponent that learns | Bug Hospital |
 | 9 | 🕵️ Being a smart AI user | Dictionaries, in, .get(), .items(), counting with a dict | AI detective + planet database + translator | Secret Code |

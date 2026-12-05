@@ -4,6 +4,8 @@ title_en: Lesson 6 · Learn
 lesson: "06"
 tab: learn
 playground: true
+extra_js:
+  - /assets/js/pixel-ai.js
 ---
 
 # 🧠 <span class="zh">第 6 课：while 循环 + 会思考的机器</span><span class="en">Lesson 6: while loops + thinking machines</span>
@@ -186,26 +188,87 @@ while n > 0:
 </ul>
 
 <div class="box box-rule"><span class="box-title"><span class="zh">🤔 发现了吗？</span><span class="en">🤔 Did you notice?</span></span>
-<span class="zh">每多一种动物，就要<b>我们</b>多写一条规则。世界上有几百万种动物……写不完！那真正的 AI 是怎么认出照片里的猫的？——<b>它不靠人写规则，它看几百万张例子，自己找规律。</b>下面我们就训练一个。</span>
-<span class="en">Every new animal needs <b>us</b> to write another rule. There are millions of animals… we'd never finish! So how does real AI recognise a cat in a photo? — <b>Nobody writes the rules. It looks at millions of examples and finds the patterns itself.</b> Let's train one.</span>
+<span class="zh">每多一种动物，就要<b>我们</b>多写一条规则。世界上有几百万种动物……写不完！那真正的 AI 是怎么认出照片里的猫的？——<b>它不靠人写规则，它看几百万张例子，自己找规律。</b>不过先想一想：电脑「看」到的照片，到底是什么样子？</span>
+<span class="en">Every new animal needs <b>us</b> to write another rule. There are millions of animals… we'd never finish! So how does real AI recognise a cat in a photo? — <b>Nobody writes the rules. It looks at millions of examples and finds the patterns itself.</b> But first: what does a photo actually look like to a computer?</span>
 </div>
 
 ---
 
-## 📸 <span class="zh">训练一个真正会学习的 AI</span><span class="en">Train an AI that really learns</span>
-{: #tm}
+## 👀 <span class="zh">电脑的眼睛：图片其实是一堆数字</span><span class="en">The computer's eyes: a picture is just numbers</span>
+{: #eyes}
 
-<p><span class="zh">打开 <a href="https://teachablemachine.withgoogle.com/train/image" target="_blank" rel="noopener">Teachable Machine</a>（需要摄像头，和老师一起）。这次我们<b>不写任何规则</b>，只给它<b>例子</b>。<br>📷 没有摄像头或者摄像头被禁用？点 <b>Upload</b> 上传照片也可以。🔒 拍手、玩具、文具，<b>不拍脸</b>；不要点「保存到 Google Drive」。</span><span class="en">Open <a href="https://teachablemachine.withgoogle.com/train/image" target="_blank" rel="noopener">Teachable Machine</a> (needs a camera; do it with your teacher). This time we write <b>no rules at all</b> — we only give it <b>examples</b>.<br>📷 No camera, or it's blocked? Click <b>Upload</b> and use photos instead. 🔒 Photograph hands, toys or pencils — <b>not faces</b> — and don't save to Google Drive.</span></p>
+<p><span class="zh">你一眼就能认出照片里是猫，觉得这很简单。可电脑没有眼睛，它拿到的只是<b>一大张数字表</b>：图片被切成很多小格子（叫<b>像素</b>），每个格子一个数。下面先看一张最简单的：1 是涂了颜色，0 是空白。</span><span class="en">You can spot the cat in a photo instantly, so it feels easy. But a computer has no eyes. All it gets is <b>a big table of numbers</b>: the picture is cut into tiny squares (called <b>pixels</b>), one number per square. Start with the simplest kind: 1 means coloured in, 0 means blank.</span></p>
+
+<div class="pa-demo eyes-demo" data-photo="{{ '/lessons/06/pets/good/cat/cat-17.jpg' | relative_url }}"></div>
+
+<ul class="quests" data-key="l6-eyes">
+  <li><span class="zh">前两张先<b>别点</b>「涂黑」，只看数字猜。猜出来了吗？用了多久？涂黑以后呢，要几秒？</span><span class="en">For the first two, <b>don't</b> colour them in yet: guess from the numbers alone. Could you tell? How long did it take? And once coloured in, how many seconds?</span></li>
+  <li><span class="zh">照片那里点「变成格子」，把格子从 64 慢慢拖到 4。拖到几的时候，你就认不出是猫了？</span><span class="en">On the photo, click "Turn into squares" and slowly drag from 64 down to 4. At what number can you no longer tell it's a cat?</span></li>
+  <li>🤔 <span class="zh">点「变成数字」。假装你是电脑，<b>只能看这些数字</b>：你能写一条规则判断「这是猫还是狗」吗？「如果第 37 个数大于 120，就是猫」……这样写得出来吗？</span><span class="en">Click "Turn into numbers". Pretend you're the computer and can <b>only see these numbers</b>. Could you write a rule for "cat or dog"? "If number 37 is more than 120, it's a cat"… could that ever work?</span></li>
+</ul>
+
+<div class="box box-rule"><span class="box-title"><span class="zh">👉 认图难在哪里</span><span class="en">👉 Why recognising pictures is hard</span></span>
+<span class="zh">电脑看到的只有数字。「猫」藏在几十万个数字的<b>组合</b>里：同一只猫换个姿势、换个光线，数字就全变了。这种规则<b>人根本写不出来</b>，所以要让电脑<b>从例子里学</b>。下面用一个很小的格子，亲眼看看「学」到底是怎么回事。</span>
+<span class="en">The computer only sees numbers. "Cat" is hidden in the <b>pattern</b> of hundreds of thousands of them: the same cat in a new pose or new light gives completely different numbers. <b>Nobody can write rules like that</b>, so we let the computer <b>learn from examples</b>. Next, on a tiny grid, you'll see with your own eyes what "learning" really means.</span>
+</div>
+
+---
+
+## ✏️ <span class="zh">教电脑认 X 和 O：亲手做一个会学习的 AI</span><span class="en">Teach a computer X and O: build a learning AI yourself</span>
+{: #xo}
+
+<p><span class="zh">这个小 AI 的格子只有 9×9。它<b>不会写规则</b>，只会做两件事：① <b>记住</b>你给它的每一个例子；② 看到新图的时候，把新图<b>和每个例子比一比</b>，和哪个最像，就猜哪个。（比之前，它会先把图挪到正中间，所以画偏一点也不要紧。）</span><span class="en">This little AI has only a 9×9 grid. It <b>can't write rules</b>. It does just two things: (1) it <b>remembers</b> every example you give it; (2) when it sees a new drawing, it <b>compares it with every example</b> and guesses whichever is most alike. (Before comparing, it moves the drawing to the centre, so being a bit off doesn't matter.)</span></p>
+
+<div class="pa-demo xo-demo"></div>
 
 <ol class="steps">
-  <li><strong><span class="zh">好好教它</span><span class="en">Teach it well</span></strong><br><span class="zh">两个类别：「✊ 拳头」和「✋ 手掌」。每个用摄像头拍 <b>20 张以上</b>，角度、远近都换一换。点 <b>Train Model</b>，然后测试：它认得出来吗？</span><span class="en">Two classes: "✊ fist" and "✋ open hand". Take <b>20+ photos</b> of each with the webcam, changing angle and distance. Click <b>Train Model</b> and test it. Does it get it right?</span></li>
-  <li><strong><span class="zh">故意教坏它</span><span class="en">Teach it badly on purpose</span></strong><br><span class="zh">新建一个项目。这次「拳头」只拍 <b>3 张</b>，而且全部在画面的<b>左上角</b>；「手掌」拍 20 张在中间。再训练、再测试：把拳头放在中间，它说什么？</span><span class="en">Start a new project. This time take only <b>3 photos</b> of "fist", all in the <b>top-left corner</b>; take 20 of "hand" in the middle. Train and test again: hold a fist in the middle — what does it say?</span></li>
-  <li><strong><span class="zh">想一想</span><span class="en">Think</span></strong><br><span class="zh">第二个模型为什么学坏了？它学到的「规律」可能是「左上角 = 拳头」！<b>例子少、例子偏，AI 就学歪。</b>这叫<b>数据偏见</b>。如果一个认人脸的 AI 只用一种人的照片训练，会怎样？</span><span class="en">Why did the second model learn badly? Its "pattern" might be "top-left corner = fist"! <b>Few or lopsided examples make a lopsided AI.</b> That's called <b>data bias</b>. What if a face-recognising AI was trained on photos of only one kind of person?</span></li>
+  <li><strong><span class="zh">教它</span><span class="en">Teach it</span></strong><br><span class="zh">画一个 X，点「这是 X，记住它」，一共教 3 个 X；再教 3 个 O。大小、粗细可以不一样。看下面「电脑的记忆」：它记住的就是你的画，一格一格的，什么「规律」都没有。</span><span class="en">Draw an X and click "This is an X, remember it". Teach 3 Xs, then 3 Os. Make them different sizes and thicknesses. Look at "The computer's memory" below: it simply stores your drawings, square by square, with no "rules" at all.</span></li>
+  <li><strong><span class="zh">考它</span><span class="en">Test it</span></strong><br><span class="zh">画一个新的 X 或 O（别和例子一模一样），点「你猜这是什么？」。看它说最像哪个例子、多少 % 像，再看绿、蓝、灰三色叠在一起的图。考 3 次，对了几次？<br>再画一个它<b>没学过</b>的东西，比如一条横线。它会怎么说？——它只会在 X 和 O 里选，它不会说「我不知道」。</span><span class="en">Draw a new X or O (not an exact copy of an example) and click "What do you think this is?". See which example it says is closest, how many % alike, and the green / blue / grey overlay. Test it 3 times. How many right?<br>Now draw something it has <b>never learned</b>, like a straight line. What does it say? — It can only pick X or O. It never says "I don't know".</span></li>
+  <li><strong><span class="zh">故意教坏它</span><span class="en">Teach it badly on purpose</span></strong><br><span class="zh">点「忘掉所有例子」，再点「一键教坏」（或者自己画：X 全画得很<b>小</b>，O 全画得很<b>大</b>）。现在画一个<b>小小的 O</b>，问它。它说什么？看看叠在一起的图：你的小 O 跟哪个例子最像？为什么？</span><span class="en">Click "Forget all examples", then "Teach it badly" (or draw them yourself: every X <b>small</b>, every O <b>big</b>). Now draw a <b>small O</b> and ask. What does it say? Look at the overlay: which example is your small O most like, and why?</span></li>
+  <li><strong><span class="zh">修好它</span><span class="en">Fix it</span></strong><br><span class="zh">不改任何程序，只<b>加例子</b>：画 2 个小 O，教给它。再画一个小 O 考它。现在对了吗？</span><span class="en">Don't change any code. Just <b>add examples</b>: draw 2 small Os and teach them. Then test it with a small O again. Right now?</span></li>
 </ol>
+
+<div class="box box-think"><span class="box-title"><span class="zh">🤔 发现了吗？</span><span class="en">🤔 Did you notice?</span></span>
+<span class="zh">第 3 步里，电脑学到的「规律」其实是「<b>小的是 X，大的是 O</b>」：它根本没学会形状，只学会了大小！因为你给的例子里，光看大小刚好就能分开 X 和 O。<b>AI 只会学例子里有的东西；例子偏了，它就学歪。</b>这叫<b>数据偏见</b>。修它的办法不是改代码，而是给<b>更全</b>的例子。</span>
+<span class="en">In step 3, the "pattern" the computer learned was "<b>small means X, big means O</b>": it never learned the shapes, only the sizes! In your examples, size alone happened to separate X from O. <b>An AI only learns what's in its examples; lopsided examples make a lopsided AI.</b> That's called <b>data bias</b>. The fix isn't new code. It's <b>more varied</b> examples.</span>
+</div>
+
+<p class="muted"><span class="zh">真正的 AI 不会傻傻地一格一格比，它会自己找出更聪明的「特征」（比如边缘、圆圈、耳朵的形状）。但道理是一样的：<b>它的本事全部来自例子</b>。</span><span class="en">Real AI doesn't compare square by square like this. It finds smarter "features" by itself (edges, circles, the shape of ears). But the idea is the same: <b>everything it knows comes from examples</b>.</span></p>
+
+---
+
+## 📸 <span class="zh">猫狗分类：训练一个真正的 AI</span><span class="en">Cats vs dogs: train a real AI</span>
+{: #tm}
+
+<p><span class="zh">现在换成真照片和真 AI：<a href="https://teachablemachine.withgoogle.com/train/image" target="_blank" rel="noopener">Teachable Machine</a>（谷歌做的网页工具，选 <b>Image Project → Standard image model</b>）。我们从网上准备好了猫和狗的照片，直接上传就行，不用拍照。🔒 不要点「保存到 Google Drive」。</span><span class="en">Now for real photos and a real AI: <a href="https://teachablemachine.withgoogle.com/train/image" target="_blank" rel="noopener">Teachable Machine</a> (a web tool made by Google; choose <b>Image Project → Standard image model</b>). We've collected cat and dog photos from the web, so you just upload them; no camera needed. 🔒 Don't save to Google Drive.</span></p>
+
+<p class="pa-bar"><a class="pg-btn run" href="{{ '/lessons/06/pets/good.zip' | relative_url }}" download>⬇️ <span class="zh">好例子 good.zip</span><span class="en">Good examples good.zip</span></a> <a class="pg-btn" href="{{ '/lessons/06/pets/bad.zip' | relative_url }}" download>⬇️ <span class="zh">坏例子 bad.zip</span><span class="en">Bad examples bad.zip</span></a></p>
+<p class="muted"><span class="zh">下载后先<b>解压</b>（双击 zip 文件），里面有 <code>cat</code> 和 <code>dog</code> 两个文件夹。</span><span class="en">After downloading, <b>unzip</b> first (double-click the zip). Inside are two folders, <code>cat</code> and <code>dog</code>.</span></p>
+
+<ol class="steps">
+  <li><strong><span class="zh">好好教它</span><span class="en">Teach it well</span></strong><br><span class="zh">把 Class 1 改名「猫」，Class 2 改名「狗」。在「猫」下面点 <b>Upload</b>，打开 good 里的 <code>cat</code> 文件夹，全选（Windows 按 Ctrl+A，Mac 按 ⌘A）上传；「狗」同样上传 <code>dog</code> 文件夹。点 <b>Train Model</b>，等进度条走完（训练时别切换标签页）。</span><span class="en">Rename Class 1 to "Cat" and Class 2 to "Dog". Under "Cat", click <b>Upload</b>, open the <code>cat</code> folder from good, select all (Ctrl+A on Windows, ⌘A on Mac) and upload. Do the same for "Dog" with the <code>dog</code> folder. Click <b>Train Model</b> and wait for it to finish (don't switch tabs while it trains).</span></li>
+  <li><strong><span class="zh">考它</span><span class="en">Test it</span></strong><br><span class="zh">右边 Preview 里，把 Input 从 Webcam 改成 <b>File</b>，再把下面的测试照片一张一张拖进去（先点照片下载到电脑）。它认对了几张？这些照片它<b>训练时一张都没见过</b>。</span><span class="en">In Preview on the right, switch Input from Webcam to <b>File</b>, then drag the test photos below in one at a time (click a photo to download it first). How many does it get right? It <b>never saw any of these</b> while training.</span></li>
+  <li><strong><span class="zh">故意教坏它</span><span class="en">Teach it badly on purpose</span></strong><br><span class="zh">刷新页面，重新开一个项目。这次「猫」只上传 bad 里的 10 只<b>黑猫</b>，「狗」只上传 10 只<b>白狗</b>。训练，再用同样的测试照片考它：<b>黑色的狗</b>，它说是什么？<b>白色的猫</b>呢？</span><span class="en">Refresh the page and start a new project. This time upload only the 10 <b>black cats</b> from bad for "Cat", and only the 10 <b>white dogs</b> for "Dog". Train, then test with the same photos: what does it call the <b>black dog</b>? And the <b>white cat</b>?</span></li>
+  <li><strong><span class="zh">想一想</span><span class="en">Think</span></strong><br><span class="zh">坏模型学到的「规律」可能是什么？（黑的 = 猫，白的 = 狗！）这和 X / O 那里的「小的 = X」是不是一模一样？怎么修？如果一个认人脸的 AI 只用一种人的照片训练，会怎样？</span><span class="en">What "pattern" might the bad model have learned? (Black = cat, white = dog!) Isn't that exactly like "small = X" with the X / O AI? How would you fix it? What if a face-recognising AI was trained on photos of only one kind of person?</span></li>
+</ol>
+
+<h4><span class="zh">🧪 测试照片（点一下下载）</span><span class="en">🧪 Test photos (click to download)</span></h4>
+<div class="pet-tests">
+  <a href="{{ '/lessons/06/pets/test/test-black-dog-1.jpg' | relative_url }}" download><img src="{{ '/lessons/06/pets/test/test-black-dog-1.jpg' | relative_url }}" alt="test photo A" loading="lazy"><span>A</span></a>
+  <a href="{{ '/lessons/06/pets/test/test-white-cat-1.jpg' | relative_url }}" download><img src="{{ '/lessons/06/pets/test/test-white-cat-1.jpg' | relative_url }}" alt="test photo B" loading="lazy"><span>B</span></a>
+  <a href="{{ '/lessons/06/pets/test/test-cat-1.jpg' | relative_url }}" download><img src="{{ '/lessons/06/pets/test/test-cat-1.jpg' | relative_url }}" alt="test photo C" loading="lazy"><span>C</span></a>
+  <a href="{{ '/lessons/06/pets/test/test-black-dog-2.jpg' | relative_url }}" download><img src="{{ '/lessons/06/pets/test/test-black-dog-2.jpg' | relative_url }}" alt="test photo D" loading="lazy"><span>D</span></a>
+  <a href="{{ '/lessons/06/pets/test/test-white-cat-2.jpg' | relative_url }}" download><img src="{{ '/lessons/06/pets/test/test-white-cat-2.jpg' | relative_url }}" alt="test photo E" loading="lazy"><span>E</span></a>
+  <a href="{{ '/lessons/06/pets/test/test-dog-1.jpg' | relative_url }}" download><img src="{{ '/lessons/06/pets/test/test-dog-1.jpg' | relative_url }}" alt="test photo F" loading="lazy"><span>F</span></a>
+  <a href="{{ '/lessons/06/pets/test/test-black-dog-3.jpg' | relative_url }}" download><img src="{{ '/lessons/06/pets/test/test-black-dog-3.jpg' | relative_url }}" alt="test photo G" loading="lazy"><span>G</span></a>
+  <a href="{{ '/lessons/06/pets/test/test-white-cat-3.jpg' | relative_url }}" download><img src="{{ '/lessons/06/pets/test/test-white-cat-3.jpg' | relative_url }}" alt="test photo H" loading="lazy"><span>H</span></a>
+</div>
+
+<p class="muted"><span class="zh">照片来自 Oxford-IIIT Pet Dataset（Parkhi 等，2012），按 CC BY-SA 4.0 许可使用，<a href="https://github.com/{{ site.github_repo }}/blob/{{ site.github_branch }}/lessons/06/pets/CREDITS.md" target="_blank" rel="noopener">出处和每张照片的原文件名</a>。</span><span class="en">Photos from the Oxford-IIIT Pet Dataset (Parkhi et al., 2012), used under CC BY-SA 4.0. <a href="https://github.com/{{ site.github_repo }}/blob/{{ site.github_branch }}/lessons/06/pets/CREDITS.md" target="_blank" rel="noopener">Sources and every photo's original filename</a>.</span></p>
 
 <div class="two">
   <div class="card"><b>🕵️ <span class="zh">规则版（我们写的）</span><span class="en">Rules (we wrote them)</span></b><ul><li><span class="zh">人写规则</span><span class="en">People write the rules</span></li><li><span class="zh">每种新东西都要加规则</span><span class="en">Every new thing needs a new rule</span></li><li><span class="zh">可以看懂它为什么这么猜</span><span class="en">You can see why it guessed</span></li></ul></div>
-  <div class="card"><b>📸 <span class="zh">学习版（Teachable Machine）</span><span class="en">Learning (Teachable Machine)</span></b><ul><li><span class="zh">给例子，它自己找规律</span><span class="en">Give examples, it finds patterns</span></li><li><span class="zh">例子越多越好、越全越好</span><span class="en">More and more varied examples = better</span></li><li><span class="zh">很难知道它到底学了什么</span><span class="en">Hard to know what it really learned</span></li></ul></div>
+  <div class="card"><b>📸 <span class="zh">学习版（X / O 小 AI、Teachable Machine）</span><span class="en">Learning (X / O AI, Teachable Machine)</span></b><ul><li><span class="zh">给例子，它自己找规律</span><span class="en">Give examples, it finds patterns</span></li><li><span class="zh">例子越多越好、越全越好</span><span class="en">More and more varied examples = better</span></li><li><span class="zh">很难知道它到底学了什么（X / O 小 AI 还能看，真 AI 就很难了）</span><span class="en">Hard to know what it really learned (you can peek inside the X / O AI; a real AI, hardly)</span></li></ul></div>
 </div>
 
 ---
