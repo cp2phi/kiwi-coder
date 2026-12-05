@@ -1,113 +1,113 @@
-# 🥝 Kiwi Coder：我的 AI + Python 编程冒险
+# 🥝 Kiwi Coder: My AI + Python Coding Adventure
 
-## 🌐 网站：https://cp2phi.github.io/kiwi-coder/
+## 🌐 Website: https://cp2phi.github.io/kiwi-coder/
 
-👆 先点这个！课本、游戏、作业、作品墙、小词典、笔记本都在网站上。
+👆 Click this first! The lessons, games, homework, Gallery, Python cheat sheet and notebook are all on the website.
 
 ---
 
-## 🧒 给小程序员
+## 🧒 For the young coder
 
-| 我想…… | 去哪里 |
+| I want to… | Go to |
 |---|---|
-| 看这周的课 / 预习 | 网站首页 → ⭐ 本周任务 |
-| 边玩边练 | 🎮 游戏板块（10 个游戏：7 个老游戏各 9 关 + 3 个太空新游戏各 6 关，过关得徽章） |
-| 交作业 | 在作业画板点 **📤 存到作品墙**，文件名用 `weekNN-homework` |
-| 看我的作品 | 🎨 作品墙（存完刷新就能看到） |
-| 忘了指令怎么写 | 📖 Python 小词典 |
-| 写笔记 | 改 [`notebook.md`](notebook.md) |
-| 改我的名片 | 改 [`_data/me.yml`](_data/me.yml) |
-| 看老师的反馈 | [`feedback.md`](feedback.md) |
-| 我的大项目页面 | [`my-project/index.md`](my-project/index.md)（第 10–12 课） |
+| See this week's lesson / read ahead | Website home → ⭐ This week |
+| Practise by playing | 🎮 Games (10 games: 7 classic games with 9 levels each + 3 new space games with 6 levels each; earn a badge for each level) |
+| Hand in homework | On the homework playground, click **📤 Save to Gallery** and name the file `weekNN-homework` |
+| See my work | 🎨 Gallery (refresh after saving and it shows up) |
+| Remember how to write a command | 📖 Python cheat sheet |
+| Write notes | Edit [`notebook.md`](notebook.md) |
+| Change my profile card | Edit [`_data/me.yml`](_data/me.yml) |
+| Read my teacher's feedback | [`feedback.md`](feedback.md) |
+| My big project page | [`my-project/index.md`](my-project/index.md) (lessons 10–12) |
 
-改完任何文件，点绿色的 **Commit changes** 存档，1～2 分钟后网站就会更新（在 **Actions** 里能看到进度）。作品墙不用等，它直接从 GitHub 读。
+After editing any file, click the green **Commit changes** button to save. The website updates 1–2 minutes later (you can watch the progress under **Actions**). The Gallery doesn't need to wait: it reads straight from GitHub.
 
 ---
 
-## 👩‍🏫 给老师：仓库说明
+## 👩‍🏫 For the teacher: about this repo
 
-### 12 课一览
+### The 12 lessons at a glance
 
-| 课 | 主题 | 核心 Python | 带回家的作品 | 游戏 |
+| # | Topic | Core Python | Take-home project | Game |
 |---|---|---|---|---|
-| 1 | 🐢 AI 初体验 + 海龟画画 | print、turtle、顺序执行 | 房子 | 海龟迷宫 |
-| 2 | 💬 会聊天的程序 | 变量、input()、f-string、int() | 聊天机器人 | 密码破译 |
-| 3 | 🌀 重复的魔法 | for、range()、缩进 | 彩虹螺旋 / 万花筒 | 宝石机器人 |
-| 4 | 🎲 猜数字游戏 | if/elif/else、比较、random、break、% 余数、if 套 if；四步法 | 猜数字 + 火箭发射控制 | 虫虫医院 |
-| 5 | 🎰 随机生成器 | 列表、下标（含负数）、append、len、random.choice、in / remove / pop | 故事生成器 / 毛利语测验 / 太空任务生成器 | 图案复刻 |
-| 6 | 🧠 会思考的机器 | while、布尔、and/or/not、旗子变量；规则 vs 数据学习 | 动物猜猜猜 + X / O 小 AI + Teachable Machine 猫狗分类（80 分钟） | 读心术 |
-| 7 | 📦 把代码打包 | def、参数、return、默认值、函数调函数 | 火箭小镇 + 发射控制 | 宝石机器人 |
-| 8 | ✊ 迷你项目：石头剪刀布 | 综合 + 字符串方法；先写测试 | N 局几胜 + 会学习的电脑对手 | 虫虫医院 |
-| 9 | 🕵️ 聪明的 AI 用户 | 字典、in、.get()、.items()、用字典数数 | AI 侦探 + 行星资料库 + 翻译机 | 密码破译 |
-| 10 | 🗺️ 项目策划：选一个太空任务 | 读代码、纯函数 + assert 测试、计划→写→测→修→发布 | 任务计划书 + 骨架（三选一：助推器回家 / 陨石大躲避 / 任务控制中心） | 接水果 |
-| 11 | 🛠️ 项目制作：造出太空任务 | 调试技巧、键盘事件 onkey/ontimer、速度与重力 | 太空任务 v1 | 接水果 |
-| 12 | 🏆 发射日：展示 + 部署上线 | GO/NO-GO 检查、GitHub Pages 部署、回顾 | 上线的任务页 + 证书 | 读心术 |
+| 1 | 🐢 First taste of AI + turtle drawing | print, turtle, code runs in order | A house | Turtle Maze |
+| 2 | 💬 A program that chats | Variables, input(), f-strings, int() | A chatbot | Secret Code |
+| 3 | 🌀 The magic of repeating | for, range(), indentation | Rainbow spiral / kaleidoscope | Gem Robot |
+| 4 | 🎲 Guess the number | if/elif/else, comparisons, random, break, % remainder, nested if; the 4 steps | Guess the number + rocket launch control | Bug Hospital |
+| 5 | 🎰 Random generators | Lists, indexes (incl. negative), append, len, random.choice, in / remove / pop | Story maker / te reo Māori quiz / space mission generator | Copy the Pattern |
+| 6 | 🧠 Thinking machines | while, booleans, and/or/not, flag variables; rules vs learning from data | Animal guesser + X / O mini AI + Teachable Machine cats vs dogs (80 minutes) | Mind Reader |
+| 7 | 📦 Packing code into functions | def, parameters, return, default values, functions calling functions | Rocket town + launch control | Gem Robot |
+| 8 | ✊ Mini project: Rock Paper Scissors | Putting it all together + string methods; write the tests first | Best-of-N + a computer opponent that learns | Bug Hospital |
+| 9 | 🕵️ Being a smart AI user | Dictionaries, in, .get(), .items(), counting with a dict | AI detective + planet database + translator | Secret Code |
+| 10 | 🗺️ Planning: choose a space mission | Reading code, pure functions + assert tests, plan → build → test → fix → ship | Mission plan + skeleton (pick one: Bring the Booster Home / Asteroid Dodger / Mission Control) | Fruit Catcher |
+| 11 | 🛠️ Build week: making my space mission | Debugging techniques, keyboard events onkey/ontimer, speed and gravity | Space mission v1 | Fruit Catcher |
+| 12 | 🏆 Launch day: show it + go live | GO/NO-GO checks, GitHub Pages deployment, looking back | A live mission page + certificate | Mind Reader |
 
-第 1–3 课比较简单；第 4–9 课难度上调了 20–50%，第 10–12 课围绕太空主题做项目。第 1–4 课「老师做，我看」，5–8 课「一起做」，9–12 课「我做，老师看」。完整设计见网站的 **课程地图 → 课程总览**。
+Lessons 1–3 are fairly easy; lessons 4–9 have been made 20–50% harder, and lessons 10–12 are a space-themed project. Lessons 1–4 are "I do, you watch", 5–8 are "we do it together", and 9–12 are "you do, I watch". The full design is on the website under **Lesson map → Overview**.
 
-### 第一次设置
+### First-time setup
 
-1. **打开 GitHub Pages**：Settings → Pages → Source: **Deploy from a branch** → Branch: **main** / **(root)** → Save。
-2. 等 Actions 里的 “pages build and deployment” 变绿，打开上面的网址。
-3. **账号与年龄**：GitHub 和 OpenAI（Codex）都要求用户满 13 岁。孩子不到 13 岁时，用家长账号、家长陪同使用；满 13 岁后可以给孩子开自己的账号，在 Settings → Collaborators 加为协作者。
+1. **Turn on GitHub Pages**: Settings → Pages → Source: **Deploy from a branch** → Branch: **main** / **(root)** → Save.
+2. Wait for "pages build and deployment" under Actions to turn green, then open the URL above.
+3. **Accounts and age**: GitHub and OpenAI (Codex) both require users to be at least 13. If the child is under 13, use a parent's account with a parent present. Once they turn 13, you can give them their own account and add them as a collaborator under Settings → Collaborators.
 
-### 文件结构
+### File layout
 
 ```
-_config.yml              网站设置；每周改 current_lesson
-_data/me.yml             孩子的名片（首页显示）
-_data/lessons.yml        12 课的元数据（标题、知识点、作品、页面标签、作业文件名）
-_data/games.yml          游戏列表
-_data/cheatsheet/NN.yml  每课新学的指令 → 自动合并成「小词典」
-lessons/NN/              每课：index(今日任务) learn(学一学) homework(作业) teacher(教案) code/(起始代码)
-games/<id>/              游戏页面 + 隐藏的关卡代码（setup / check / target）
-my-work/                 孩子的作品和作业（.py 自动出现在作品墙）
-my-project/              孩子的大项目页面（第 12 课上线）
-notebook.md              工程师笔记本（孩子写）
-feedback.md              老师反馈（老师写，12 课模板已备好）
-playground.md            自由画板
-cheatsheet.md            Python 小词典
-ai-rules.md              AI 伙伴守则 + 卡住了四步法
-assets/                  样式和脚本（playground.js = 网页里运行 Python 的画板引擎）
-docs/AUTHORING.md        教材写作规范（写新课 / 新游戏前必读）
-tools/                   自动检查：跑所有示例代码、构建网站、查坏链接
+_config.yml              Site settings; change current_lesson each week
+_data/me.yml             The child's profile card (shown on the home page)
+_data/lessons.yml        Metadata for the 12 lessons (title, concepts, project, page tabs, homework file name)
+_data/games.yml          Game list
+_data/cheatsheet/NN.yml  New commands from each lesson → merged into the Python cheat sheet
+lessons/NN/              Each lesson: index (today's tasks), learn, homework, teacher (teacher's notes), code/ (starter code)
+games/<id>/              Game page + hidden level code (setup / check / target)
+my-work/                 The child's work and homework (.py files appear in the Gallery automatically)
+my-project/              The child's big project page (goes live in lesson 12)
+notebook.md              Engineer's notebook (written by the child)
+feedback.md              Teacher feedback (written by the teacher; a template for all 12 lessons is ready)
+playground.md            Free playground
+cheatsheet.md            Python cheat sheet
+ai-rules.md              AI buddy rules + the 4 steps for when you're stuck
+assets/                  Styles and scripts (playground.js = the in-browser Python playground engine)
+docs/AUTHORING.md        Authoring guide (read before writing a new lesson or game)
+tools/                   Automated checks: run all sample code, build the site, find broken links
 ```
 
-### 每周流程
+### Weekly routine
 
-**课前**
-1. `_config.yml`：`current_lesson` 改成这一课的序号（首页「本周任务」和游戏解锁都看它）。
-2. 打开这一课的 **👩‍🏫 教案** 标签，按课前准备清单过一遍。
+**Before the lesson**
+1. In `_config.yml`, set `current_lesson` to this lesson's number (the home page's "This week" and game unlocking both use it).
+2. Open the lesson's **👩‍🏫 Teacher's Notes** tab and work through the prep checklist.
 
-**课后**
-1. 孩子把作业存为 `my-work/weekNN-homework.py`，作业页会实时显示「✅ 已交」。
-2. 在 `feedback.md` 对应的课下面写反馈。
+**After the lesson**
+1. The child saves their homework as `my-work/weekNN-homework.py`; the homework page shows "✅ Homework handed in!" live.
+2. Write feedback under the matching lesson in `feedback.md`.
 
-### 网页画板（playground）能做什么
+### What the playground can do
 
-- 在浏览器里运行 Python（[Skulpt](https://skulpt.org)），支持 `turtle`、`random`、`math`、`time`、`input()`（页面内输入框）、f-string、列表、字典、函数、while、assert、`onkey` / `ontimer` 键盘游戏。
-- 报错会翻译成孩子能看懂的话，并标出行号；一键复制「问 AI 要提示」的话。
-- 游戏关卡：隐藏的 setup / check 代码、期望输出对比、目标图案相似度、过关徽章。
-- `📤 存到作品墙` 直接打开 GitHub 新建文件页；作品墙实时从 GitHub 读取，可生成缩略图。
+- Runs Python in the browser ([Skulpt](https://skulpt.org)), with support for `turtle`, `random`, `math`, `time`, `input()` (an on-page input box), f-strings, lists, dictionaries, functions, while, assert, and `onkey` / `ontimer` keyboard games.
+- Translates errors into kid-friendly language and marks the line number; one click copies an "ask the AI for a hint" message.
+- Game levels: hidden setup / check code, expected-output comparison, target-pattern similarity, level badges.
+- `📤 Save to Gallery` opens GitHub's new-file page directly; the Gallery reads from GitHub live and can generate thumbnails.
 
-写新页面时的组件和属性说明都在 [docs/AUTHORING.md](docs/AUTHORING.md)。
+Components and attributes for writing new pages are documented in [docs/AUTHORING.md](docs/AUTHORING.md).
 
-### 自动检查（改教材后跑一下）
+### Automated checks (run after editing lesson content)
 
 ```bash
-cd tools && npm i && cd ..       # 第一次
-node tools/check-code.js         # 用网页 Python 跑所有 .py（教材、游戏、作品）
-tools/build.sh                   # 用 Docker 构建网站（和 GitHub Pages 一样的环境）
-node tools/check-links.js        # 检查坏链接
-node tools/serve.js              # 本地预览 http://localhost:4000/kiwi-coder/
+cd tools && npm i && cd ..       # first time only
+node tools/check-code.js         # run every .py (lessons, games, work) with the in-browser Python
+tools/build.sh                   # build the site with Docker (same environment as GitHub Pages)
+node tools/check-links.js        # check for broken links
+node tools/serve.js              # local preview at http://localhost:4000/kiwi-coder/
 ```
 
-### 中英双语
+### Chinese / English
 
-网站右上角的 **EN / 中文** 按钮会切换全站语言（浏览器会记住选择）。写新教材时：
+The **EN / 中文** button in the top-right corner switches the whole site's language (the browser remembers the choice). When writing new content:
 
-- 行内文字：`<span class="zh">中文</span><span class="en">English</span>`
-- 整段：`<p class="zh">…</p><p class="en">…</p>`
-- 页面开头加 `title_en: 英文标题`
-- 画板加 `data-title-en="English title"`；输入框提示用 `data-ph-zh="…" data-ph-en="…"`
-- 孩子要自己改的文件（笔记本、反馈）直接写「中文 / English」，不用标签
+- Inline text: `<span class="zh">中文</span><span class="en">English</span>`
+- Whole paragraphs: `<p class="zh">…</p><p class="en">…</p>`
+- Add `title_en: English title` to the page front matter
+- Playgrounds take `data-title-en="English title"`; input box placeholders use `data-ph-zh="…" data-ph-en="…"`
+- Files the child edits themselves (notebook, feedback) are written as "中文 / English" directly, without tags
