@@ -514,3 +514,38 @@ html[data-lang="en"] .stop.now::after { content: "This week ⭐"; }
 .code-walk li code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; font-size: .88rem; white-space: pre; overflow-x: auto; }
 .code-walk li span { font-size: .92rem; }
 @media (max-width: 560px) { .code-walk li { grid-template-columns: 24px 1fr; } .code-walk li span { grid-column: 2; } }
+
+/* 第 6 课像素 AI：<div class="pa-demo eyes-demo"> 和 <div class="pa-demo xo-demo">（脚本 assets/js/pixel-ai.js） */
+.pa-demo { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); margin: 1em 0; }
+.pa-demo h4 { margin: 1em 0 .4em; }
+.pa-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: .6em 0; }
+.pa-result { min-height: 1.6em; margin: .4em 0; }
+.pa-slider { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.num-grid { display: grid; gap: 2px; max-width: 360px; font-family: "JetBrains Mono", monospace; font-weight: 700; }
+.num-cell { aspect-ratio: 1; display: grid; place-items: center; background: var(--bg-soft); border-radius: 4px; font-size: .95rem; transition: background .25s, color .25s; }
+.num-cell.on { background: var(--text); color: var(--bg); }
+.photo-stage canvas { display: block; max-width: 100%; border-radius: 10px; image-rendering: pixelated; }
+.photo-nums { display: grid; gap: 1px; max-width: 480px; font: 600 .62rem/1 "JetBrains Mono", monospace; }
+.photo-nums span { aspect-ratio: 1; display: grid; place-items: center; }
+.xo-top { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; gap: 18px; align-items: start; }
+@media (max-width: 640px) { .xo-top { grid-template-columns: 1fr; } }
+.xo-grid { display: grid; gap: 2px; background: var(--line); border: 2px solid var(--line); border-radius: 10px; overflow: hidden; touch-action: none; user-select: none; max-width: 300px; }
+.xo-cell { aspect-ratio: 1; background: var(--card); cursor: crosshair; }
+.xo-cell.on { background: var(--brand); }
+.xo-hint { font-size: .85rem; margin: .3em 0 0; }
+.xo-big { font-size: 1.6rem; color: var(--brand); }
+.xo-compare { display: flex; flex-wrap: wrap; gap: 12px; margin-top: .6em; }
+.xo-legend { font-size: .85rem; margin: .2em 0; }
+.xo-memory { display: grid; gap: 8px; }
+.xo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px; background: var(--bg-soft); border-radius: 12px; }
+.xo-row-label { font-size: 1.4rem; width: 1.6em; text-align: center; }
+.xo-fig { position: relative; margin: 0; text-align: center; font-size: .75rem; color: var(--muted); }
+.xo-fig canvas { display: block; width: 64px; height: 64px; border-radius: 6px; image-rendering: pixelated; border: 3px solid transparent; }
+.xo-compare .xo-fig canvas { width: 90px; height: 90px; }
+.xo-fig.best canvas { border-color: #f59e0b; }
+.xo-fig.best figcaption { color: #b45309; font-weight: 800; }
+.xo-del { position: absolute; top: -6px; right: -6px; padding: 0 5px; font-size: .7rem; line-height: 1.4; border-radius: 999px; }
+.pet-tests { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: .6em 0 1em; }
+.pet-tests a { display: block; border-radius: 12px; overflow: hidden; border: 2px solid var(--line); background: var(--card); }
+.pet-tests img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pet-tests a span { display: block; text-align: center; font-size: .8rem; color: var(--muted); padding: 2px 0; }
