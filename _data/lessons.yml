@@ -107,8 +107,8 @@
   syntax_en: "while loops, while True + break, True / False, and / or / not, counters, flag variables"
   review: "if / elif、列表、in、input"
   review_en: "if / elif, lists, in, input"
-  learn: "自己写规则给动物分类，再和 Teachable Machine 比：写规则 vs 从数据学"
-  learn_en: "Write rules to sort animals, then compare with Teachable Machine: rules vs learning from data"
+  learn: "自己写规则给动物分类；看看电脑眼里的图片（一堆数字），亲手教一个 X / O 小 AI，再用 Teachable Machine 分猫狗：写规则 vs 从数据学"
+  learn_en: "Write rules to sort animals; see a picture as the computer does (just numbers), teach an X / O mini AI, then sort cats and dogs with Teachable Machine: rules vs learning from data"
   make: "动物猜猜猜（规则版 AI，会给自己打分）+ 一个更好的 Teachable Machine 模型"
   make_en: "An animal guesser (rule-based AI that scores itself) + a better Teachable Machine model"
   tabs: [home, learn, homework, teacher]
